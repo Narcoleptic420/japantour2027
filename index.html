@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japan 2027 trip planner</title>
+<meta name="claude:search" content="An interactive day-by-day planner for a spring cherry-blossom trip through Shanghai, Tokyo, Kyoto, Nara and Osaka, in a calm sakura-and-Tokyo-night style with serif headings on warm paper. Day cards carry a city-coloured band, split on travel days; a trip-flow ruler shows each day as named chapters that open into stop-by-stop details; each day opens a 05:00 to 05:00 timeline with tick-off stops. Also a booking checklist and a live now view. Also known as an itinerary dashboard or travel schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f1ec;--ink:#221d1b;--muted:#6b635f;--line:#ddd4cd;--panel:#fffdfb;--panel2:#f2ede8;--sakura:#c98496;--cyan:#84b5be;--gold:#c1a36d;--night:#2a3038;--shadow:0 20px 60px rgba(36,26,22,.08);--hh:68px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 50% -10%,rgba(201,132,150,.10),transparent 26%),linear-gradient(180deg,#f6f2ee 0%,#f0e9e2 56%,#ece4dd 100%);overflow-x:clip}
+button,input{font:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(1280px,calc(100% - 32px));margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+.serif{font-family:"Cormorant Garamond",serif}
+.micro{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#917b72}
+.btn{border:1px solid #d9cec7;background:rgba(255,255,255,.85);color:var(--ink);min-height:44px;padding:0 16px;border-radius:14px;font-weight:700;box-shadow:0 10px 24px rgba(36,26,22,.06)}
+.btn:hover{border-color:#c7b7ae}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero-shell{position:relative;overflow:hidden;padding:38px 0 30px;color:#fbf8f3;background:radial-gradient(circle at 86% 12%,rgba(201,132,150,.20),transparent 24%),radial-gradient(circle at 10% 0%,rgba(132,181,190,.16),transparent 20%),linear-gradient(135deg,#201d22 0%,#2a2f36 62%,#1d2128 100%)}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) 340px;gap:24px;align-items:end}
+@media(max-width:980px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:600;color:#efe6e1}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--sakura)}
+.hero h1{margin:14px 0 10px;font:600 clamp(48px,8vw,88px)/.92 "Cormorant Garamond",serif}
+.hero .jp{display:block;font:700 clamp(17px,2.2vw,22px)/1 "Noto Sans JP",sans-serif;letter-spacing:.24em;color:#f0cad4;margin-bottom:12px}
+.subtitle{max-width:64ch;color:rgba(251,248,243,.82);font-size:17px;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.legend span{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);font-size:13px;color:#f7efe8}
+.legend i{width:9px;height:9px;border-radius:50%}
+.ribbon{margin-top:22px;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stop{position:relative;text-align:center;font-size:12.5px;color:#d9cfc9}
+.stop::before{content:"";display:block;width:11px;height:11px;border-radius:50%;margin:0 auto 8px;background:var(--c);border:2px solid rgba(255,255,255,.6)}
+.stop:not(:last-child)::after{content:"";position:absolute;top:6px;left:58%;right:-42%;height:1px;background:rgba(255,255,255,.22)}
+.stop b{display:block;font-size:14px;color:#fff}
+@media(max-width:700px){.ribbon{grid-template-columns:minmax(0,1fr)}.stop{text-align:left;padding-left:22px}.stop::before{position:absolute;left:0;top:3px;margin:0}.stop:not(:last-child)::after{display:none}}
+.live-card:empty{display:none}
+.live-card{padding:18px;border-radius:26px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);min-height:200px;display:grid;gap:6px;align-content:start}
+.live-card .micro{color:#f3dbe2}
+.live-card small{color:rgba(251,248,243,.7);font-size:14px}
+.live-card b{font-size:17px;line-height:1.35}
+.live-card .count{font:600 56px/.95 "Cormorant Garamond",serif}
+.metric-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+@media(max-width:900px){.metric-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.metric{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.metric small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(251,248,243,.6);font-weight:700}
+.metric strong{display:block;margin-top:6px;font:600 23px/1.1 "Cormorant Garamond",serif}
+</style>
+<header class="hero-shell">
+  <div class="wrap hero">
+    <section>
+      <div class="kicker"><i></i>12 friends · sakura season</div>
+      <h1><span class="jp">日本 · 春の旅</span>Japan 2027</h1>
+      <p class="subtitle">25 March – 4 April. A day in Shanghai, then Tokyo, Kyoto, Nara and Osaka. Tap any day for its full 05:00 → 05:00 plan.</p>
+      <div class="legend" id="legend"></div>
+      <div class="ribbon" aria-label="Route">
+        <div class="stop" style="--c:#d7a055"><b>Shanghai</b>26 Mar</div>
+        <div class="stop" style="--c:#8fbcc4"><b>Tokyo</b>27–30 Mar</div>
+        <div class="stop" style="--c:#c98496"><b>Kyoto</b>30 Mar – 1 Apr</div>
+        <div class="stop" style="--c:#d2956e"><b>Osaka</b>1–4 Apr</div>
+        <div class="stop" style="--c:#a4be8d"><b>Nara</b>2 Apr, day trip</div>
+      </div>
+    </section>
+    <aside class="live-card" id="live"></aside>
+  </div>
+  <div class="wrap metric-row">
+    <div class="metric"><small>Japan nights</small><strong>Tokyo 3 · Kyoto 2 · Osaka 3</strong></div>
+    <div class="metric"><small>Arrive</small><strong>Narita, 27 Mar 06:20</strong></div>
+    <div class="metric"><small>Leave</small><strong>Kansai, 4 Apr 09:30</strong></div>
+    <div class="metric"><small>Booked nights</small><strong>Yoimodo · Manzaratei · Oh! My Steak</strong></div>
+  </div>
+</header>
+
+<style>
+.page-nav{position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(61,49,44,.08);background:rgba(247,243,239,.9);backdrop-filter:blur(14px)}
+.page-nav .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand .mark{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 18%,#d8a3b2 25%,#b96d84 70%,#744453 100%)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{white-space:nowrap;text-decoration:none;padding:9px 12px;border-radius:999px;color:#665b56;font-size:14px;font-weight:700}
+.links a:hover{background:#ece4de;color:#2d2724}
+@media(max-width:700px){.brand{display:none}}
+</style>
+<noscript><style>
+.nsw{padding:26px 0 10px}
+.nsn{padding:16px 18px;border-radius:20px;background:#f3e9d6;border:1px solid #dcc392;color:#4f4540;margin-bottom:20px}
+.nsn b{display:block;font:700 22px/1.15 "Cormorant Garamond",serif;color:#221d1b;margin-bottom:4px}
+.nsd{position:relative;overflow:hidden;background:#fffdfb;border:1px solid #ddd4cd;border-radius:22px;padding:22px 18px 16px;margin-bottom:16px}
+.nsd::before{content:"";position:absolute;inset:0 0 auto 0;height:7px;background:var(--c)}
+.nsh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:#867d78}
+.nsh b{color:#221d1b;font-size:16px}
+.nsd h3{margin:6px 0 4px;font:700 26px/1.05 "Cormorant Garamond",serif}
+.nsd p{margin:0 0 8px;color:#5f5550;font-size:15px}
+.nsd .nsa{color:#89693b;font-weight:700}
+.nsd ul{list-style:none;margin:8px 0 0;padding:0}
+.nsd li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid #efe6e0;font-size:15px}
+.nsd li>span{color:#8b7f78;font-variant-numeric:tabular-nums}
+.nsd small{display:block;color:#8b7f78;font-size:13.5px}
+.nsd i{color:#8b7f78;font-style:normal}
+</style><div class="wrap nsw"><div class="nsn"><b>You're seeing the read-only preview</b>WhatsApp, Teams and the iPhone Files app show this file without its interactive parts. Open the trip link in Safari or Chrome for the maps, routes and tick-offs. The full plan is below.</div><article class="nsd" style="--c:#8b949e"><div class="nsh"><b>25 March · Thu</b><span>Tbilisi → Shanghai</span></div><h3>Departure</h3><p>Last day at home, then the overnight flight to Shanghai. Flight times to be confirmed.</p><ul><li><span>05:00–18:00</span><div><b>Last day at home</b><small>Pack, charge everything, passports, cash ¥30,000 each</small></div></li><li><span>18:00–20:00</span><div><b>To the airport</b><small>Times to be confirmed</small></div></li><li><span>20:00–05:00</span><div><b>Flight Tbilisi → Shanghai PVG</b><small>Overnight; lands about 05:00 China time</small></div></li></ul></article><article class="nsd" style="--c:#d7a055"><div class="nsh"><b>26 March · Fri</b><span>Shanghai</span></div><h3>Shanghai stopover</h3><p>Visa-free day in the city, a 24-hour spa instead of a hotel, then the 02:00 flight to Tokyo.</p><ul><li><span>05:00–06:30</span><div><b>Land PVG, immigration</b><small>Visa-free for Georgian passports</small></div></li><li><span>06:30–08:00</span><div><b>Into the city</b><small>Maglev or metro</small></div></li><li><span>08:00–19:00</span><div><b>Shanghai city day</b><small>Route still to be finalized</small></div></li><li><span>19:00–23:00</span><div><b>24-hour spa / bathhouse</b><small>Food, shower, sauna, a few hours of rest. Central or Pudong side, on the way to PVG</small></div></li><li><span>23:00–00:00</span><div><b>Transfer to PVG</b></div></li><li><span>00:00–02:00</span><div><b>Check-in, wait for the flight</b></div></li><li><span>02:00–05:00</span><div><b>Flight PVG → Tokyo Narita</b><small>Lands 06:20 Japan time</small></div></li></ul></article><article class="nsd" style="--c:#d7a055"><div class="nsh"><b>27 March · Sat</b><span>Shanghai → Tokyo</span></div><h3>Arrival mega-day</h3><p>Land at Narita and cross the city in one line — gardens, the palace moat, teamLab, then Tokyo Tower glowing. Big day, early night.</p><ul><li><span>05:00–06:20</span><div><b>Flight landing at Narita</b></div></li><li><span>06:20–08:00</span><div><b>Immigration + transit cards</b><small>Visit Japan Web QR ready. iPhone: Suica in Wallet. Android: Welcome Suica in arrivals</small></div></li><li><span>08:00–09:45</span><div><b>N&#x27;EX train to Shinjuku</b><small>Direct, ~85 min, ~¥3,250</small></div></li><li><span>09:45–10:15</span><div><b>Drop luggage at APA Nishishinjuku</b></div></li><li><span>10:45–12:15</span><div><b>Shinjuku Gyoen</b><small>Cherry-blossom welcome walk. Check 2027 entry-slot system</small></div></li><li><span>12:15–13:15</span><div><b>Lunch near Gyoen</b></div></li><li><span>13:30–13:55</span><div><b>Metro to Otemachi</b></div></li><li><span>14:00–15:00</span><div><b>Imperial Palace East Gardens</b></div></li><li><span>15:00–15:45</span><div><b>Chidorigafuchi</b><small>Cherry trees over the palace moat</small></div></li><li><span>16:15–16:45</span><div><b>Metro to Azabudai</b></div></li><li><span>17:00–19:00</span><div><b>teamLab Borderless</b><small>Timed ticket — 17:00 or later protects it from arrival delays</small></div></li><li><span>19:15–19:30</span><div><b>Zojo-ji</b><small>Temple gate with Tokyo Tower glowing behind</small></div></li><li><span>19:30–20:15</span><div><b>Tokyo Tower, lit, from below</b><small>Going up is optional, own choice</small></div></li><li><span>20:15–21:15</span><div><b>Dinner near Shiba / Azabudai</b></div></li><li><span>21:15–21:45</span><div><b>Back to the hotel</b></div></li></ul></article><article class="nsd" style="--c:#8fbcc4"><div class="nsh"><b>28 March · Sun</b><span>Tokyo</span></div><h3>Old Tokyo + the singing night</h3><p>Senso-ji and Ueno in the morning, your own afternoon, then the Tokyo anchor: Yoimodo dinner under the Godzilla head and open karaoke with locals in Golden Gai.</p><p class="nsa">★ Booked: Yoimodo + Champion Bar</p><ul><li><span>07:30–08:00</span><div><b>Breakfast</b></div></li><li><span>08:00–08:30</span><div><b>Train to Asakusa</b></div></li><li><span>08:30–08:45</span><div><b>Kaminarimon + Nakamise</b><small>Stalls open from ~09:00</small></div></li><li><span>08:45–09:30</span><div><b>Senso-ji</b><small>Tokyo&#x27;s oldest temple</small></div></li><li><span>09:30–09:45</span><div><b>To Ueno</b></div></li><li><span>09:45–11:45</span><div><b>Ueno Park</b><small>Two full hours — peak-bloom Sunday</small></div></li><li><span>11:45–12:45</span><div><b>Ameyoko Market — lunch</b><small>Street market at Ueno&#x27;s south exit</small></div></li><li><span>12:45–14:00</span><div><b>Akihabara</b> <i>(optional)</i><small>One stop away — electronics &amp; anime for whoever wants</small></div></li><li><span>14:00–17:30</span><div><b>Shopping or free time</b><small>Shinjuku stores, Don Quijote, Bic Camera, cafes, rest. Regroup at hotel 17:30</small></div></li><li><span>17:30–18:00</span><div><b>Hotel — drop bags, reset</b></div></li><li><span>18:00–18:45</span><div><b>Tokyo Metropolitan Gov&#x27;t Building</b><small>Free observatory, night view</small></div></li><li><span>19:00–19:30</span><div><b>Tokyo Night &amp; Light</b><small>Projection mapping on the same building</small></div></li><li><span>19:30–19:45</span><div><b>Omoide Yokocho</b><small>Lantern-alley walk-through — photos, not dinner</small></div></li><li><span>19:45–20:00</span><div><b>The 3D cat — Cross Shinjuku Vision</b><small>Watch from across the East Exit plaza</small></div></li><li><span>20:00–22:00</span><div><b>Yoimodo — booked dinner</b> <i>★</i><small>Specialty course: 10 dishes + 2h all-you-can-drink, ¥4,950. Free cancel until 05:59 same day</small></div></li><li><span>22:00–22:15</span><div><b>Kabukicho + Godzilla Head</b><small>Right outside the restaurant</small></div></li><li><span>22:15–00:45</span><div><b>Champion Bar, Golden Gai — karaoke</b> <i>★</i><small>Walk-in, no seat charge, ~¥500 drinks, ~¥100/song. One song, pass the mic, cheer everything. Backup: Karaoke Fuji, Ni-chome</small></div></li><li><span>00:45–01:15</span><div><b>Walk home</b><small>~25 min through Kabukicho, or a short taxi</small></div></li></ul></article><article class="nsd" style="--c:#8fbcc4"><div class="nsh"><b>29 March · Mon</b><span>Tokyo</span></div><h3>Harajuku to Shibuya Sky</h3><p>One walking corridor — shrine forest, fashion streets, the scramble — ending 229 m up just as the sun goes down.</p><ul><li><span>08:30–09:00</span><div><b>Breakfast</b></div></li><li><span>09:00–09:30</span><div><b>To Meiji Jingu</b></div></li><li><span>09:30–10:45</span><div><b>Meiji Jingu</b><small>Forest shrine; enter by the Harajuku gate</small></div></li><li><span>10:25–10:45</span><div><b>Yoyogi Park</b> <i>(optional)</i><small>Cut-through only if blossoms are out</small></div></li><li><span>10:45–11:45</span><div><b>Takeshita Street</b><small>Harajuku fashion + cosmetics</small></div></li><li><span>11:45–12:30</span><div><b>Omotesando + side streets</b></div></li><li><span>12:30–13:30</span><div><b>Lunch around Cat Street</b></div></li><li><span>13:30–14:00</span><div><b>Walk Cat Street to Shibuya</b></div></li><li><span>14:00–14:30</span><div><b>Hachiko + Shibuya Crossing</b></div></li><li><span>14:30–16:30</span><div><b>Center-Gai + PARCO</b><small>Last shopping block</small></div></li><li><span>16:30–17:15</span><div><b>Shibuya Stream</b> <i>(optional)</i><small>Fills the gap before the slot</small></div></li><li><span>17:15–18:45</span><div><b>Shibuya Sky — sunset</b><small>Booked slot; be on the roof before ~18:00 sunset</small></div></li><li><span>19:30–21:00</span><div><b>Casual dinner, Shibuya</b><small>Unbooked</small></div></li><li><span>21:00–22:30</span><div><b>Meguro River by night</b> <i>(optional)</i><small>Only if the bloom report says peak</small></div></li><li><span>22:30–23:00</span><div><b>Home via Fukutoshin line</b></div></li></ul></article><article class="nsd" style="--c:#8fbcc4"><div class="nsh"><b>30 March · Tue</b><span>Tokyo → Kyoto</span></div><h3>Bullet train, torii, lantern-lit Gion</h3><p>Kyoto is squeezed tight — no margin for error. The early train creates the margin. Ends with the Kyoto anchor dinner in a 130-year-old townhouse.</p><p class="nsa">★ Booked: Manzaratei Pontocho</p><ul><li><span>06:30–07:30</span><div><b>Pack + check out</b></div></li><li><span>07:30–08:30</span><div><b>To Tokyo Station</b><small>Marunouchi line direct, ~20 min; allow 60 min with luggage</small></div></li><li><span>08:30–10:45</span><div><b>Nozomi Shinkansen → Kyoto</b><small>Reserved seats + oversized-luggage seats</small></div></li><li><span>10:45–11:00</span><div><b>Kyoto Tower</b><small>Outside the station exit — look up, photo, go</small></div></li><li><span>11:00–11:30</span><div><b>To the hotel, drop luggage</b><small>Hotel Resol Kawaramachi Sanjo</small></div></li><li><span>11:30–11:45</span><div><b>Conbini fuel stop</b><small>Onigiri in hand — Nishiki is tomorrow</small></div></li><li><span>11:45–12:00</span><div><b>Keihan to Fushimi-Inari</b><small>6 minutes</small></div></li><li><span>12:00–14:15</span><div><b>Fushimi Inari + Yotsutsuji climb</b><small>Senbon Torii, then 30–40 min up where crowds thin. Summit optional</small></div></li><li><span>14:15–15:00</span><div><b>Back + up the hill</b></div></li><li><span>15:00–16:00</span><div><b>Kiyomizu-dera</b><small>If we&#x27;re late, we skip it — rescue slot 1 Apr 06:30</small></div></li><li><span>16:00–16:55</span><div><b>Sannenzaka + Ninenzaka</b><small>Downhill on stone lanes</small></div></li><li><span>16:55–17:30</span><div><b>Yasaka Pagoda</b><small>Golden-light photo</small></div></li><li><span>17:30–18:00</span><div><b>Yasaka Shrine at dusk</b><small>Lanterns coming on</small></div></li><li><span>18:25–18:50</span><div><b>Hanamikoji — geisha street</b><small>Maiko hour. No close-up photos, never block their path</small></div></li><li><span>18:50–19:15</span><div><b>Gion Shirakawa</b><small>Lit willow canal</small></div></li><li><span>19:15–19:30</span><div><b>Walk to Pontocho</b></div></li><li><span>19:30–21:30</span><div><b>Manzaratei Pontocho — booked dinner</b> <i>★</i><small>2F tatami room in a machiya, Kyoto obanzai + all-you-can-drink course. Same-day cancel costs</small></div></li><li><span>21:30–21:45</span><div><b>Walk home</b><small>5 minutes</small></div></li></ul></article><article class="nsd" style="--c:#c98496"><div class="nsh"><b>31 March · Wed</b><span>Kyoto</span></div><h3>Bamboo, gold, blossoms</h3><p>West at dawn for the empty bamboo grove and the Golden Pavilion, Nishiki lunch, then the cherry-blossom canal in afternoon light. The one free Kyoto night.</p><ul><li><span>06:00–06:45</span><div><b>Quick breakfast</b></div></li><li><span>06:45–07:30</span><div><b>Train west to Arashiyama</b></div></li><li><span>07:30–08:45</span><div><b>Arashiyama Bamboo Grove</b><small>Nearly empty at this hour</small></div></li><li><span>08:45–09:15</span><div><b>Togetsukyo Bridge</b></div></li><li><span>09:20–09:45</span><div><b>Bus/taxi to Kinkaku-ji</b><small>The only long transfer today</small></div></li><li><span>09:50–11:00</span><div><b>Kinkaku-ji — Golden Pavilion</b></div></li><li><span>11:15–11:45</span><div><b>Kitano Tenman-gu</b> <i>(optional)</i><small>A look, not a headline</small></div></li><li><span>11:45–12:15</span><div><b>Back downtown</b></div></li><li><span>12:30–14:00</span><div><b>Nishiki Market — lunch + rest</b><small>Eat at the stall, not walking</small></div></li><li><span>14:15–14:30</span><div><b>Subway to Keage</b><small>5 minutes</small></div></li><li><span>14:30–15:00</span><div><b>Keage Incline</b><small>Old railway under the cherry trees</small></div></li><li><span>15:00–15:30</span><div><b>Nanzen-ji</b><small>Sanmon gate + brick aqueduct</small></div></li><li><span>15:30–16:45</span><div><b>Philosopher&#x27;s Path</b><small>2 km canal walk under the blossoms</small></div></li><li><span>16:45–17:15</span><div><b>Ginkaku-ji</b><small>If before last entry — the walk is the prize</small></div></li><li><span>17:15–17:45</span><div><b>Back to the hotel</b></div></li><li><span>18:30–22:30</span><div><b>Free Kyoto night</b><small>Pontocho, Gion again, Kamo riverside — or early sleep</small></div></li></ul></article><article class="nsd" style="--c:#c98496"><div class="nsh"><b>1 April · Thu</b><span>Kyoto → Osaka</span></div><h3>Easy transfer + the fun night</h3><p>Gentle morning, Osaka Castle, then the Osaka anchor: teppanyaki steak and three hours of all-you-can-play Spo-Cha.</p><p class="nsa">★ Booked: Oh! My Steak + Spo-Cha</p><ul><li><span>06:30–08:30</span><div><b>Kiyomizu rescue slot</b> <i>(optional)</i><small>Only if we skipped it yesterday: 15-min taxi, empty stage at dawn</small></div></li><li><span>08:00–10:00</span><div><b>Breakfast, pack, check out</b></div></li><li><span>10:15–11:45</span><div><b>Train to Osaka</b><small>Bags straight to HOTEL THE FLAG Shinsaibashi</small></div></li><li><span>12:00–13:00</span><div><b>Lunch around Shinsaibashi</b></div></li><li><span>13:00–13:30</span><div><b>To Osaka Castle</b></div></li><li><span>13:30–15:30</span><div><b>Osaka Castle + park</b><small>Cherry-blossom stroll</small></div></li><li><span>15:30–16:00</span><div><b>Back to the hotel</b></div></li><li><span>16:00–18:15</span><div><b>Check in + free block</b><small>Rest or shopping recon</small></div></li><li><span>16:30–17:45</span><div><b>Kema Sakuranomiya</b> <i>(optional)</i><small>River cherry promenade, only if peaking</small></div></li><li><span>18:30–20:15</span><div><b>Oh! My Steak — booked dinner</b> <i>★</i><small>Teppanyaki counter, chef grills in front of us. ¥5,800–8,800. Free cancel to day before</small></div></li><li><span>20:20–20:35</span><div><b>Dotonbori</b><small>Canal, neon</small></div></li><li><span>20:35–20:50</span><div><b>Glico Running Man</b><small>The photo</small></div></li><li><span>21:00–00:00</span><div><b>Round1 Spo-Cha — all you can play</b> <i>★</i><small>Walk-in, wristbands at 3F, ~¥2,700–3,200/3h. Arcade, bubble soccer, batting, trampolines, drinks bar</small></div></li><li><span>00:00–00:15</span><div><b>Walk home</b><small>6 minutes</small></div></li></ul></article><article class="nsd" style="--c:#d2956e"><div class="nsh"><b>2 April · Fri</b><span>Osaka → Nara</span></div><h3>Nara day trip</h3><p>One walking loop: deer, the Great Buddha, lantern paths. Back in Osaka for a casual, unbooked evening.</p><ul><li><span>07:15–08:00</span><div><b>Breakfast</b></div></li><li><span>08:15–09:00</span><div><b>Kintetsu train to Nara</b><small>Direct, ~40 min</small></div></li><li><span>09:00–09:30</span><div><b>Kofuku-ji</b><small>Five-storey pagoda</small></div></li><li><span>09:30–09:45</span><div><b>Yoshikien Garden</b> <i>(optional)</i><small>Free, ten quiet minutes</small></div></li><li><span>09:45–11:00</span><div><b>Nara Park — deer</b><small>Official crackers only, flat palm</small></div></li><li><span>11:00–12:30</span><div><b>Todai-ji — Great Buddha</b></div></li><li><span>12:30–13:30</span><div><b>Lunch near the park</b></div></li><li><span>13:30–15:00</span><div><b>Kasuga Taisha</b><small>Thousands of lanterns</small></div></li><li><span>15:00–15:20</span><div><b>Mt Wakakusa from the base</b><small>We look, we don&#x27;t climb</small></div></li><li><span>15:30–16:30</span><div><b>Naramachi</b><small>Old merchant streets</small></div></li><li><span>16:30–17:00</span><div><b>Nakatanidou mochi</b><small>Pounding show is luck</small></div></li><li><span>17:15–18:00</span><div><b>Train back to Osaka</b></div></li><li><span>18:00–19:30</span><div><b>Rest</b></div></li><li><span>19:30–21:00</span><div><b>Casual dinner, Namba</b><small>Unbooked</small></div></li><li><span>21:00–23:00</span><div><b>Free evening</b></div></li></ul></article><article class="nsd" style="--c:#d2956e"><div class="nsh"><b>3 April · Sat</b><span>Osaka</span></div><h3>Markets, retro Osaka, sunset</h3><p>South by day, north for the Umeda sunset, a last Dotonbori crawl — and a hard stop at 22:30. The alarm is 04:45.</p><ul><li><span>08:00–08:45</span><div><b>Get ready</b></div></li><li><span>09:00–10:30</span><div><b>Kuromon Market</b><small>Graze breakfast</small></div></li><li><span>10:45–11:45</span><div><b>Namba / Den Den Town</b></div></li><li><span>11:45–12:00</span><div><b>Namba Parks rooftop</b> <i>(optional)</i></div></li><li><span>12:15–14:00</span><div><b>Shinsekai + Tsutenkaku</b><small>Kushikatsu lunch — never double-dip</small></div></li><li><span>14:00–16:30</span><div><b>Free afternoon</b><small>Shopping, cafes, rest</small></div></li><li><span>14:15–15:45</span><div><b>Tennoji Park + Shitenno-ji</b> <i>(optional)</i><small>If we want one more sight</small></div></li><li><span>17:00–17:15</span><div><b>Midosuji line north</b></div></li><li><span>17:15–17:30</span><div><b>Grand Front Osaka</b><small>Browse en route</small></div></li><li><span>17:30–19:00</span><div><b>Umeda Sky Building — sunset</b></div></li><li><span>19:00–19:30</span><div><b>Back south</b></div></li><li><span>19:30–22:30</span><div><b>Final Dotonbori food crawl</b></div></li><li><span>22:30–23:00</span><div><b>HARD STOP — pack</b><small>Tax-free purchases + passports ready</small></div></li><li><span>04:45–05:00</span><div><b>Alarm 04:45</b></div></li></ul></article><article class="nsd" style="--c:#d2956e"><div class="nsh"><b>4 April · Sun</b><span>Osaka → Home</span></div><h3>Departure — KIX 09:30</h3><p>Short and sharp. Everything was packed last night.</p><ul><li><span>05:00–05:20</span><div><b>Conbini breakfast</b></div></li><li><span>05:20–05:35</span><div><b>Check out, walk to Namba</b></div></li><li><span>05:35–06:20</span><div><b>Nankai train to KIX</b><small>Verify 2027 first-train times</small></div></li><li><span>06:30–09:30</span><div><b>Airport: check-in + tax-free refund</b><small>Passports + purchases ready</small></div></li><li><span>09:30–20:00</span><div><b>Flight home</b><small>Times to be confirmed</small></div></li></ul></article></div></noscript>
+<nav class="page-nav"><div class="wrap inner"><div class="brand"><span class="mark"></span>Japan 2027</div>
+  <div class="links"><a href="#days">Days</a><a href="#flow">Trip flow</a><a href="#booked">Booked nights</a><a href="#reservations">Reservations</a></div></div></nav>
+
+<style>
+.section{padding:34px 0 6px}
+.head{margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid rgba(64,51,46,.08)}
+.head h2{margin:4px 0 0;font:600 clamp(32px,4vw,46px)/.95 "Cormorant Garamond",serif}
+.head p{margin:8px 0 0;color:var(--muted);max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.daycard{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:22px 18px 18px;border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;position:relative;overflow:hidden;transition:transform .16s,box-shadow .16s}
+.daycard::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--band)}
+.daycard:hover{transform:translateY(-3px);box-shadow:0 24px 56px rgba(36,26,22,.12)}
+.daycard:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.daycard.now{box-shadow:0 0 0 2px var(--sakura),var(--shadow)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.date{font:700 23px/1.05 Inter,sans-serif}
+.route{text-align:right;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#867d78;line-height:1.45}
+.daycard h3{margin:0;font:700 25px/1.02 "Cormorant Garamond",serif}
+.daycard ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.daycard li{display:flex;gap:9px;font-size:14px;line-height:1.35;color:#2e2825}
+.daycard li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--sakura);margin-top:7px}
+.ft{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tag{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12.5px;color:#564c48}
+.tag.a{background:#f4ebe1;border-color:#e6d3b0;color:#89693b;font-weight:700}
+</style>
+<main id="ov" class="wrap" hidden>
+  <section class="section" id="days">
+    <div class="head"><div class="micro">Overview</div><h2>The whole trip, day by day</h2><p>The coloured band shows the city; travel days carry both. Tap a day to open its full plan.</p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+<style>
+.block{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px;padding:20px}
+.fh,.fr{display:grid;grid-template-columns:104px minmax(0,1fr) 112px;gap:12px;align-items:center}
+.fh{font-size:12px;color:#8f8179;letter-spacing:.1em;text-transform:uppercase;padding-bottom:8px}
+.ticks{position:relative;height:18px}.ticks span{position:absolute;transform:translateX(-50%)}
+.fr{padding:8px 0;border-top:1px solid #efe6e0}
+.lb{all:unset;cursor:pointer;font-size:13px;color:#615853;line-height:1.25}
+.lb b{display:block;font-size:17px;color:var(--ink)}
+.lb:hover b{color:var(--sakura)}
+.bar{position:relative;height:38px;border-radius:12px;background:#f2ede8;border:1px solid #e5ddd6;overflow:hidden}
+.chb{all:unset;box-sizing:border-box;position:absolute;top:3px;bottom:3px;border-radius:9px;cursor:pointer;display:flex;align-items:center;padding:0 8px;font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chb:hover{filter:brightness(1.05)}
+.chb.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.chb.sleep{background:var(--night);color:#c9c1bb;font-weight:500}
+.chb.free{background:#fbf8f4;border:1px dashed #d4c8bf;color:#7d716b;font-weight:500}
+.chb.eat{background:#ecd3b4}
+.chb.move{background:#d3dfe2;color:#3f5257}
+.chb.anchor{background:var(--gold);color:#fff}
+.sl{font-size:14px;text-align:right;line-height:1.2;color:#4f4540;font-weight:600}
+.sl small{display:block;font-weight:400;font-size:12px;color:#8b7f78}
+.sl.warn{color:#a2542f}
+.det{margin:2px 0 12px 116px;background:#faf6f2;border:1px solid #ebe2db;border-radius:18px;padding:14px 16px}
+.det h4{margin:0 0 10px;font:700 22px/1.1 "Cormorant Garamond",serif}
+.det h4 span{font:600 14px Inter,sans-serif;color:#917b72;margin-right:10px}
+.det ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.det li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;font-size:15px}
+.det li>span{color:#8b7f78;font-variant-numeric:tabular-nums}
+.det small{color:#8b7f78}
+.keys{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:#6c615c;margin-top:14px}
+.keys i{display:inline-block;width:14px;height:10px;border-radius:999px;margin-right:6px;vertical-align:0}
+@media(max-width:640px){.block{padding:14px}.fh,.fr{grid-template-columns:66px minmax(0,1fr) 62px;gap:7px}.lb{font-size:11.5px}.lb b{font-size:14.5px}.chb{font-size:11.5px;padding:0 4px}.sl{font-size:12.5px}.sl small{display:none}.det{margin-left:0}.det li{grid-template-columns:84px minmax(0,1fr)}}
+</style>
+  <section class="section" id="flow">
+    <div class="head"><div class="micro">Trip flow</div><h2>Every day on one 24-hour ruler</h2><p>From 05:00 to 05:00, in a few chapters. Tap a chapter to see what's inside it; tap the date to open the full day. The right column is the sleep that night.</p></div>
+    <div class="block">
+      <div class="fh"><span></span><div class="ticks" id="ticks"></div><span style="text-align:right">Sleep that night</span></div>
+      <div id="rows"></div>
+      <div class="keys" id="keys"></div>
+    </div>
+  </section>
+
+<style>
+.anc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.an{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:8px;align-content:end;min-height:160px;padding:20px;border-radius:24px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.an::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+.an small{color:#8b7f77;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.an h3{margin:0;font:700 31px/1 "Cormorant Garamond",serif}
+.an p{margin:0;color:#5f5550;font-size:14.5px}
+</style>
+  <section class="section" id="booked">
+    <div class="head"><div class="micro">Anchors</div><h2>Three booked nights, one per city</h2><p>Every other evening is free. These are the fixed points — please be on time.</p></div>
+    <div class="anc" id="anchors"></div>
+  </section>
+
+<style>
+.prog{height:12px;border-radius:999px;background:#efe7e1;overflow:hidden;border:1px solid #e0d5cc;margin:4px 0 16px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--sakura),var(--gold))}
+.res{display:grid;gap:10px}
+.rr{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,200px);gap:12px;align-items:center;padding:14px;border-radius:18px;background:#fcfaf8;border:1px solid #ebe2db;cursor:pointer}
+.rr:hover{border-color:#d9cbc1}
+.rr input{width:22px;height:22px;accent-color:var(--sakura)}
+.rr b{display:block;font-weight:600}
+.rr small{display:block;color:#8b8079;font-size:13.5px}
+.rr .w{text-align:right;color:#665b56;font-weight:700;font-size:13.5px}
+.rr.done{opacity:.55}.rr.done b{text-decoration:line-through}
+@media(max-width:700px){.rr{grid-template-columns:36px minmax(0,1fr)}.rr .w{grid-column:2;text-align:left}}
+</style>
+  <section class="section" id="reservations">
+    <div class="head"><div class="micro">Reservations</div><h2>What to book, and when</h2><p id="resp">Tick each one off as it's booked. Ticks are saved in this browser only.</p></div>
+    <div class="block"><div class="prog"><i id="resbar"></i></div><div class="res" id="res"></div></div>
+  </section>
+</main>
+
+<style>
+#dv{padding-top:22px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.nav{display:flex;gap:10px}
+.hd{position:relative;overflow:hidden;padding:30px 24px 24px;border-radius:30px;background:linear-gradient(135deg,#fdfaf7 0%,#f4eeea 100%);border:1px solid #e7ddd6;box-shadow:var(--shadow)}
+.hd::before{content:"";position:absolute;inset:0 0 auto 0;height:8px;background:var(--band)}
+.hd .tl2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.hd small{color:#7f736e;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:#f0ebe6;border:1px solid #e4dad2;font-size:12.5px;font-weight:700;color:#6b5f59}
+.pill i{width:9px;height:9px;border-radius:50%}
+.hd h2{margin:12px 0 10px;font:700 clamp(34px,5vw,58px)/.95 "Cormorant Garamond",serif}
+.hd p{margin:0;max-width:72ch;color:#5f5550}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0 22px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st{padding:14px 16px;border-radius:18px;background:var(--panel);border:1px solid #e6ddd6}
+.st small{display:block;font-size:12px;color:#887b74;text-transform:uppercase;letter-spacing:.1em}
+.st b{display:block;margin-top:6px;font-size:22px;font-variant-numeric:tabular-nums}
+.st.warn b{color:#a2542f}
+.dv{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:22px;align-items:start}
+@media(max-width:980px){.dv{grid-template-columns:minmax(0,1fr)}}
+.side{padding:18px;border-radius:24px;background:var(--panel);border:1px solid #e7ddd6;box-shadow:var(--shadow)}
+.side h3{margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #eee6e0;font:700 22px/1 "Cormorant Garamond",serif}
+.stack{display:grid;gap:16px}
+</style>
+<main id="dv" class="wrap" hidden>
+  <div class="dh"><button class="btn" id="back">← All days</button><div class="nav"><button class="btn" id="prev">← Prev</button><button class="btn" id="next">Next →</button></div></div>
+  <section class="hd" id="hero"></section>
+  <div class="stats" id="stats"></div>
+
+<style>
+.mapcard{margin-bottom:22px}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid #eee6e0}
+.mh h3{margin:0;padding:0;border:0}
+.seg{display:inline-flex;background:#f2ede8;border:1px solid #e4dad2;border-radius:999px;padding:3px;gap:2px}
+.seg button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:700;color:#6b5f59;min-height:20px}
+.seg button.on{background:var(--ink);color:#fff}
+.seg button:focus-visible{outline:2px solid var(--cyan)}
+.mrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lnk{all:unset;cursor:pointer;font-size:14px;font-weight:700;color:#5f8a93;padding:8px 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:2px 0 12px}
+.chip{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#fbf8f4;border:1px solid #e4dad2;font-size:13.5px;font-weight:600;white-space:nowrap}
+.chip i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:12px;font-weight:800}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.out{background:transparent;border-style:dashed;color:#9a8e88}.chip.out i{background:#cfc6bf}
+.chip.vis{background:#eef3ee;border-color:#cddccd;color:#6f8a6f;text-decoration:line-through}.chip.vis i{background:#8fae8f}
+.chip:focus-visible{outline:2px solid var(--cyan)}
+.rsum{margin:0 0 12px;padding:12px 14px;border-radius:16px;background:#faf6f2;border:1px solid #ebe2db;font-size:14.5px;color:#4f4540}
+.rsum .go{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.rsum a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.rsum a.lite{background:#f3f8f9;color:#5f8a93;border:1px solid #d7e7ea}
+.mapbox iframe{display:block;width:100%;height:clamp(320px,52vh,500px);border:0;border-radius:18px;background:#efe8e1}
+.ph{border-radius:18px;border:1px dashed #d4c8bf;background:#faf6f2;padding:22px;color:#6b635f}
+.ph b{display:block;color:var(--ink);font:700 22px/1.1 "Cormorant Garamond",serif;margin-bottom:6px}
+.key{margin-top:12px;font-size:14px;color:#6b635f}
+.key summary{cursor:pointer;font-weight:700;color:#5f8a93}
+.key p{margin:8px 0}
+.key .kr{display:flex;gap:8px;flex-wrap:wrap}
+.key input{flex:1 1 260px;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid #d9cec7;background:#fff}
+</style>
+  <section class="side mapcard" id="mapcard">
+    <div class="mh"><h3>Map of the day</h3><div class="seg" id="mmseg"><button data-mm="place">One place</button><button data-mm="route">Route</button></div></div>
+    <div class="mrow" id="tmrow"><div class="seg"><button data-tm="w">Walk</button><button data-tm="r">Transit</button><button data-tm="d">Car</button></div><span><button class="lnk" data-sel="all">Select all</button><button class="lnk" data-sel="none">Clear</button></span></div>
+    <div class="chips" id="chips"></div>
+    <div class="rsum" id="rsum"></div>
+    <div class="mapbox" id="mapbox"></div>
+    <details class="key" id="keybox"><summary>Route box empty or showing an error?</summary>
+      <p>Google sometimes refuses to draw a multi-stop route in a box without a key. The buttons above always work. For a guaranteed route in the box, paste a free Google Maps Embed API key here — it's saved in this browser only.</p>
+      <div class="kr"><input id="gkey" type="text" autocomplete="off" placeholder="Paste Google Maps Embed API key"><button class="btn" id="keysave">Save key</button></div></details>
+  </section>
+
+<style>
+.tl{position:relative;height:calc(24 * var(--hh));margin-left:64px;border-left:2px solid #e3d5d9;background:repeating-linear-gradient(180deg,#f2ebe5 0 1px,transparent 1px var(--hh))}
+.hl{position:absolute;left:-62px;width:52px;text-align:right;font-size:12.5px;color:#8d8079;transform:translateY(-50%);font-variant-numeric:tabular-nums}
+.hl.mid{color:#5f8a93;font-weight:700}
+.bk{all:unset;box-sizing:border-box;position:absolute;border-radius:12px;padding:6px 10px;border:1px solid rgba(34,29,27,.08);background:#fffdfb;color:#282220;box-shadow:0 6px 16px rgba(36,26,22,.06);overflow:hidden;cursor:pointer;font-size:13px;line-height:1.25}
+.bk b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk span{font-size:12px;color:#7a6f69;font-variant-numeric:tabular-nums}
+.bk.short{padding:1px 8px;display:flex;gap:6px;align-items:center;font-size:12px}
+.bk.short b{order:2}
+.bk.sleep{background:repeating-linear-gradient(135deg,#f3eee9 0 8px,#ece5df 8px 16px);border-style:dashed;color:#8a817c;box-shadow:none}
+.bk.move{background:#e8f0f2}
+.bk.flight{background:#e3eef0}
+.bk.food{background:#f7ecdf}
+.bk.shop{background:#efeaf6}
+.bk.free{background:#fbf8f4;border:1px dashed #d4c8bf;color:#8a7e78;box-shadow:none}
+.bk.anchor{background:#f3e9d6;border-color:#dcc392}
+.bk.anchor b::before{content:"★ ";color:var(--gold)}
+.bk.opt{opacity:.75;border-style:dashed}
+.bk.hit{outline:2px solid var(--cyan);outline-offset:2px;z-index:7}
+.bk.dn{opacity:.45;filter:saturate(.4)}
+.nowl{position:absolute;left:-8px;right:0;height:0;border-top:2px solid var(--sakura);z-index:6}
+.nowl::before{content:"NOW";position:absolute;left:-56px;top:-11px;padding:2px 7px;border-radius:999px;background:var(--sakura);font-size:11px;font-weight:800;color:#fff}
+</style>
+  <div class="dv">
+    <section class="side"><h3>24 hours, 05:00 → 05:00</h3><div class="tl" id="tl"></div></section>
+
+<style>
+.ag{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ag li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:4px 10px;align-items:start;padding:12px 14px;border-radius:18px;background:#fdfaf8;border:1px solid #ebe2db;scroll-margin-top:90px}
+.ag li.hit{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan)}
+.ag li.cur{border-color:var(--sakura);box-shadow:0 0 0 1px var(--sakura)}
+.ag input{width:22px;height:22px;margin-top:2px;accent-color:var(--sakura)}
+.ag .t{font-size:13px;color:#7a6f69;font-variant-numeric:tabular-nums}
+.ag b{font-weight:600}
+.ag p{margin:4px 0 0;color:#837771;font-size:14px}
+.ag li.dn b{text-decoration:line-through;opacity:.6}
+.bd{display:inline-flex;padding:2px 8px;margin-left:8px;border-radius:999px;font-size:11.5px;font-weight:700;vertical-align:1px}
+.bd.b{background:#eaf2f3;border:1px solid #d7e7ea;color:#53737a}
+.bd.a{background:#f4ead9;border:1px solid #ead8b3;color:#866d3a}
+.bd.o{border:1px dashed #d4c8bf;color:#8e817b}
+.maps{display:grid;gap:10px}
+.maps a{display:flex;align-items:center;gap:10px;min-height:48px;padding:12px 14px;border-radius:16px;background:#fcfaf8;border:1px solid #ebe2db;text-decoration:none;font-weight:700}
+.maps a::after{content:"↗";margin-left:auto;color:#968981}
+.maps a:hover{border-color:#d8cdc5}
+.maps p{margin:0;color:#8b7f78}
+</style>
+    <aside class="stack">
+      <section class="side"><h3>Stops — tick them off as you go</h3><ul class="ag" id="ag"></ul></section>
+      <section class="side"><h3>Route links</h3><div class="maps" id="maps"></div></section>
+    </aside>
+  </div>
+</main>
+
+<style>
+.foot{margin-top:34px;border-top:1px solid rgba(64,51,46,.10);padding:26px 0 36px;color:#877b74;font-size:13.5px}
+.foot .in{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+.foot .ti{font:700 22px/1 "Cormorant Garamond",serif;color:#4f4540}
+</style>
+<footer class="foot"><div class="wrap in"><div><div class="ti">Japan 2027</div>春の旅 · spring route</div><div style="max-width:720px">Times are targets, not train schedules. Shanghai times are China local time; everything else is Japan time. Flight times from Tbilisi and home are still to be confirmed.</div></div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

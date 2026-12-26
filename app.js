@@ -186,19 +186,19 @@ const CH={
 '4-apr':[['05:00','06:30','move','Check out → KIX'],['06:30','09:30','move','Airport'],['09:30','20:00','move','Flight home']]
 };
 const RES=[
-['Yoimodo — Tokyo dinner, 28 Mar 20:00','Now (December)','Tabelog EN · ¥4,950 course + 2h drinks · free cancel until 05:59 same day'],
-['Manzaratei Pontocho — Kyoto dinner, 30 Mar 19:30','Now, else January','Tabelog EN · ask for the 2F tatami room · same-day cancel costs'],
-['Oh! My Steak — Osaka dinner, 1 Apr 18:30','January, when April opens','gnavi · ¥5,800–8,800 · free cancel until the day before'],
-['teamLab Borderless — 27 Mar, 17:00 or later','January','The late slot protects it from arrival delays'],
-['Nozomi ×12 — 30 Mar ~08:30 Tokyo → Kyoto','28 Feb, 10:00 Japan time','SmartEX · add oversized-luggage seats'],
-['Shibuya Sky — 29 Mar sunset, entry ~17:15','~1 Mar, 10:00 Japan time','Sunset slots sell out fast'],
-['Sakura night illuminations (optional)','February','Kiyomizu / Nijo Castle 2027 dates'],
-['Visit Japan Web — every person','1–2 weeks before','Screenshot the QR codes'],
-['Shinjuku Gyoen entry-slot check','March','Only if 2027 runs peak-bloom reservations'],
-['Umeda Sky Building — 3 Apr sunset','March','Online or at the door'],
-['Sakura check for the optional stops','7–10 days before','Meguro · Heian Jingu · Kema Sakuranomiya'],
-['Nankai first trains + KIX tax-free procedure','March','For the 05:35 airport train'],
-['Cancel the unused Tokyo backup hotel','Before its deadline','Free-cancellation window']];
+['Yoimodo — Tokyo dinner, 28 Mar 20:00','Now (late Dec)','Tabelog EN · ¥4,950 course + 2h drinks · free cancel until 05:59 same day'],
+['Manzaratei Pontocho — Kyoto dinner, 30 Mar 19:30','Now (late Dec)','Tabelog EN · ask for the 2F tatami room · same-day cancel costs'],
+['Nozomi ×12 — 30 Mar ~08:30 Tokyo → Kyoto','Now in smartEX · latest 1 Mar 05:00 Tbilisi','smartEX takes bookings 1 year ahead, seats confirmed 1 Mar 08:00 JST · normal sale 1 Mar 10:00 JST (no 30 Feb) · max 6 per booking · add oversized-luggage seats'],
+['teamLab Borderless — 27 Mar, 17:00 or later','≈ 1 Jan 2027','Sale opens around the 1st of the month, 2 months ahead · late slot protects from arrival delays'],
+['Oh! My Steak — Osaka dinner, 1 Apr 18:30','Check 4 Jan, then 1 Feb','gnavi · ¥5,800–8,800 · free cancel until the day before'],
+['Sakura night illuminations (optional)','15 Feb (check dates)','No booking needed · Kiyomizu ran 27 Mar–5 Apr in 2026'],
+['Shinjuku Gyoen entry-slot check','5 Mar','Only if 2027 runs peak-bloom reservations'],
+['Nankai first trains + KIX tax-free procedure','10 Mar','For the 05:35 airport train'],
+['Shibuya Sky — 29 Mar sunset, entry ~17:15','14 Mar, 19:00 Tbilisi','Opens 2 weeks ahead at 00:00 JST (15 Mar) · sunset slots sell out in minutes'],
+['Umeda Sky Building — 3 Apr sunset','15 Mar','Online or at the door'],
+['Visit Japan Web — every person','16–20 Mar','At least 6 h before landing · screenshot the QR codes'],
+['Sakura check for the optional stops','18–20 Mar','Meguro · Heian Jingu · Kema Sakuranomiya'],
+['Hotels: cancel any unused rooms','By 25 Mar','Free-cancellation windows end 25–29 Mar']];
 
 
 const $=i=>document.getElementById(i);

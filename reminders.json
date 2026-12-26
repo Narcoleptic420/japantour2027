@@ -1,0 +1,24 @@
+{
+ "note": "Times are Tbilisi time (+04:00). Japan (JST) = Tbilisi + 5h. Edited by Claude.",
+ "reminders": [
+  {"at":"2026-12-27T10:00+04:00","title":"Book the 2 dinners now","msg":"Yoimodo (Tokyo, 28 Mar 20:00) and Manzaratei Pontocho (Kyoto, 30 Mar 19:30) on Tabelog. If March is not open yet, try again every few days.","tags":"ramen"},
+  {"at":"2026-12-27T10:05+04:00","title":"Fix guest numbers on Booking.com","msg":"4 rooms are booked for 1 adult (Tokyo 2, Osaka 2). If 2 people sleep there, update it. Details in your PRIVATE hotel PDF.","tags":"hotel"},
+  {"at":"2026-12-27T10:10+04:00","title":"Shinkansen: book now in smartEX","msg":"smartEX takes Nozomi bookings up to 1 year ahead. Seats are confirmed 1 Mar 2027 at 08:00 JST. Book 30 Mar ~08:30 Tokyo -> Kyoto for 12 (max 6 per booking, so 2 bookings).","tags":"bullettrain"},
+  {"at":"2026-12-29T10:00+04:00","title":"Kyoto hotel: change deadline tomorrow","msg":"Hotel Resol Kyoto: changes allowed only until 31 Dec 00:00 Japan time = 30 Dec 19:00 Tbilisi. Check names, rooms, guests today.","tags":"warning","priority":4},
+  {"at":"2026-12-30T12:00+04:00","title":"LAST CHANCE: Kyoto hotel changes","msg":"Hotel Resol Kyoto changes close today at 19:00 Tbilisi time.","tags":"rotating_light","priority":5},
+  {"at":"2027-01-01T12:00+04:00","title":"teamLab Borderless tickets for 27 Mar","msg":"Tickets go on sale around the 1st of the month, 2 months ahead. Book 27 Mar, 17:00 or later, for 12.","tags":"art"},
+  {"at":"2027-01-04T10:00+04:00","title":"Check: teamLab + dinners booked?","msg":"If teamLab 27 Mar is not open yet, check again in a few days. Also check Oh! My Steak (Osaka, 1 Apr 18:30) on gnavi.","tags":"white_check_mark"},
+  {"at":"2027-02-01T10:00+04:00","title":"Oh! My Steak - is April open?","msg":"Book Osaka dinner 1 Apr 18:30 for 12 on gnavi if April dates are open.","tags":"cut_of_meat"},
+  {"at":"2027-02-15T10:00+04:00","title":"Check Kyoto night illumination dates","msg":"Kiyomizu-dera spring night viewing (no booking needed). Check 2027 dates - in 2026 it ran 27 Mar-5 Apr.","tags":"cherry_blossom"},
+  {"at":"2027-02-28T20:00+04:00","title":"Shinkansen sale opens tomorrow 05:00","msg":"If you did NOT book in smartEX yet: seats for 30 Mar open 1 Mar 10:00 JST = 05:00 Tbilisi. Book first thing.","tags":"bullettrain","priority":4},
+  {"at":"2027-03-01T05:00+04:00","title":"Shinkansen seats open NOW","msg":"Nozomi 30 Mar Tokyo -> Kyoto is on sale now (10:00 JST). Add oversized-luggage seats.","tags":"bullettrain","priority":5},
+  {"at":"2027-03-05T10:00+04:00","title":"Shinjuku Gyoen: entry slots?","msg":"Check if Shinjuku Gyoen needs a timed reservation for late March 2027 (peak bloom).","tags":"cherry_blossom"},
+  {"at":"2027-03-10T10:00+04:00","title":"Plan the 4 Apr early airport train","msg":"Check Nankai first trains Namba -> KIX (~05:35) and KIX tax-free procedure.","tags":"airplane"},
+  {"at":"2027-03-14T18:30+04:00","title":"Shibuya Sky opens in 30 min!","msg":"Tickets for 29 Mar open 15 Mar 00:00 JST = 19:00 Tbilisi today. Sunset slot ~17:15 sells out in minutes.","tags":"city_sunset","priority":5},
+  {"at":"2027-03-15T10:00+04:00","title":"Umeda Sky Building - 3 Apr sunset","msg":"Buy online now, or plan to buy at the door.","tags":"city_sunset"},
+  {"at":"2027-03-16T10:00+04:00","title":"Visit Japan Web - everyone","msg":"Each person registers on Visit Japan Web (passport, flight, Tokyo hotel). Screenshot the QR codes.","tags":"passport_control","priority":4},
+  {"at":"2027-03-18T10:00+04:00","title":"Sakura check for optional stops","msg":"Check bloom for Meguro River, Heian Jingu, Kema Sakuranomiya. Adjust optional stops.","tags":"cherry_blossom"},
+  {"at":"2027-03-20T10:00+04:00","title":"Hotels: last week of free cancel","msg":"Free cancel ends: Tokyo APA 25 Mar; Osaka FLAG (direct) 28 Mar 23:59 JST; Kyoto Resol 28 Mar; Osaka FLAG Booking.com ~29 Mar. Cancel any rooms you will not use.","tags":"hotel","priority":4},
+  {"at":"2027-03-25T09:00+04:00","title":"Today: last free cancel APA Tokyo","msg":"APA Booking.com bookings: free cancel until 23:59 today. After that, first night is charged.","tags":"warning","priority":4}
+ ]
+}

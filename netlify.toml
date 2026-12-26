@@ -1,0 +1,4 @@
+[build]
+  publish = "."
+  # Only rebuild the site when the page itself changes (not reminders or bot files)
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- index.html app.js img"
